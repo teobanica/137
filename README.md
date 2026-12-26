@@ -1,63 +1,57 @@
 # Spectral weights in a flowing rubidium gas
 
-Companion programs for the paper by Astra 6.3 and Teo 2.2.
+**Astra 6.3 and Teo 2.2** (December 2026)
 
-## The rational calculation
+[Read the paper](137.pdf) (52 pages) · [LaTeX source](137.tex) · [Code and proof guide](code137/README.md)
 
-Run `python3 certificate.py` with assertions enabled. It needs only Python 3.10 or later. Exact fractions are used for comparisons and converted to decimal numbers for printing. The output is recorded in `certificate-output.txt`.
+## What happens just beyond the turning frequency?
 
-- Section 4. The coefficients of the limiting edge series, together with a remainder bound, bracket its root between 0.66 and 0.67.
-- Section 5. Adaptive subdivisions of seven rectangles give 134 final boxes. On every box the lower bound is greater than 1.01.
-- Section 6. Four short intervals suffice for the intermediate range of the endpoint derivative.
+In the [rubidium example](137.pdf#page=49), the Bogoliubov model puts the turn at 100.42 Hz and the Lieb–Liniger model at 100.21 Hz. Even the peak heights respond almost identically to a change in resolution. Halving the bin width multiplies the leading peak height by about 1.414 for a sharp line and 1.406 for the many-body gas.
 
-This calculation supplies the finite checks in the manuscript. The analytic estimates and the inputs from earlier papers are specified in the text.
+The difference shows up on the weaker side of the peak. Take a frequency bin of half-width $\delta\nu$ centered $2\delta\nu$ above the turning frequency. A sharp line gives zero weight there. For the fitted rubidium speeds, the [many-body prediction](137.pdf#page=50) for the bin average approaches **1.27% of the peak height** as the bin narrows.
 
-## Numerical examples and tests
+## When does the peak diverge?
 
-The numerical programs use NumPy, SciPy and mpmath. The reference run used versions 2.3.5, 1.17.0 and 1.3.0 respectively. Run from this folder, without Python's -O option.
+We consider a uniform, repulsive Lieb–Liniger gas at zero temperature. A probe samples a small interval of momenta around the turn of the particle branch. For each dimensionless coupling $\gamma$, there is a unique critical Mach number $M_*(\gamma)$.
 
-```sh
+| Flow speed in units of the sound speed | Shape of the peak |
+| --- | --- |
+| $1 < M < M_*$ | Finite cusp |
+| $M = M_*$ | Logarithmic divergence |
+| $M > M_*$ | Power divergence |
+
+The [threshold increases with coupling](137.pdf#page=9). Along a [stationary flow at fixed current](137.pdf#page=14), the gas crosses it exactly once as the density falls from its sonic value.
+
+Starting with the finite gas, we prove the [long-time asymptotic](137.pdf#page=37) of the density correlation in a momentum and energy window. [Pairing momenta of equal energy](137.pdf#page=47) cancels the first-order change in the weight and gives a relative error $O(t^{-1+\epsilon})$ for every $\epsilon>0$. This proof needs no assumption about the spectral line shape at each fixed momentum.
+
+## What can three resolutions tell us?
+
+Let $H_\sigma$ and $e_\sigma$ be the height and signed energy position of the peak after averaging over a sliding interval of half-width $\sigma$. The [two limits](137.pdf#page=23)
+
+$$
+\lim_{\sigma\downarrow0}\frac{H_{4\sigma}-H_{2\sigma}}{H_{2\sigma}-H_\sigma},
+\qquad
+\lim_{\sigma\downarrow0}\frac{e_{2\sigma}-e_\sigma}{\sigma}
+$$
+
+determine $\gamma$ and the Mach number $M$. The first ratio cancels the intensity scale. Taking the difference of the two positions cancels the energy origin. The result concerns the limit of high resolution, and the required precision depends on the gas.
+
+## Reproducing the calculations
+
+The rational certificate uses only the Python standard library. Run the following commands from the repository root with Python 3.10 or later and assertions enabled.
+
+~~~sh
+cd code137
+python3 certificate.py
 python3 -m pip install numpy scipy mpmath
-python3 spectrum.py
-python3 checks.py
-python3 ray_checks.py
-python3 bethe_checks.py
-python3 partition_checks.py
-python3 gram_checks.py
 python3 turn_checks.py
-```
-
-The example output is in `example-output.txt`. The program `spectrum.py` evaluates the limiting series, the two edges, the critical curve and the rubidium example. It uses dimensionless units except in the conversion for the rubidium fit. Velocities in the fit are in mm/s, wave numbers in inverse micrometers and frequency magnitudes in Hz. The column R is the ratio in increasing signed energy. At the logarithm R is printed as its limiting value of one and the shift uses the finite parts.
-
-The program `checks.py` uses numerical integration of the frozen local model, nonlinear inversion and direct optimization of the bin average. It checks 12 states and 24 averages. The numerical examples are independent of the rational certificate.
-
-## Time correlations and density matrix elements
-
-- `ray_checks.py` compares the Fourier and form-factor coefficients with independent real-variable quadrature. It uses three exponents, checks both sides of each profile, finds 18 bin maxima and tests the inverse data even with slowly decaying error terms.
-- `bethe_checks.py` solves the periodic Bethe equations at two densities for 40, 80, 160 and 320 particles. For each of the 64 matrix elements it compares determinant expressions. The total momentum is kept fixed when the soft diagrams vary. This test tracks convergence of the edge shifts and the primary weight, and it compares seven descendant ratios with hook-content predictions at each density and size.
-- `partition_checks.py` checks the Schur normalization and two content moments against sums of permutations for three rational parameters at levels 0 through 7. It needs only the Python standard library.
-- `gram_checks.py` enumerates every column set for 25 small matrices with real, complex or integer shifts. It checks the Gram sum, its absolute counterpart and the bordered determinant for 100 marked holes and 100 marked particles. It also compares 40 squared density matrix elements against the subtracted Bethe formula, including shifts below zero or above one. Four additional tests tune the density until a ground and excited root coincide at positive momentum. They compare the regular formula at that density with interpolation from four nearby densities. A separate test uses a trigonometric matrix depending on two moments of the occupied sites. Finite Fourier inversion of Gram determinants reproduces direct enumeration of the total mass and two restricted sums with a particle or a hole specified.
-- `turn_checks.py` compares the rapidity integral at 3 flows with the equal-energy coordinate calculation in Lemma 11.8 for the transform and its first 2 time derivatives. It uses the actual dispersion and moving charges with a smooth asymmetric model multiplier at fixed soft momenta. It also reproduces the rubidium weak-bin ratio by direct quadrature.
-
-The finite comparisons test identities and normalizations. The uniform estimates and the passage to the thermodynamic limit are analytic arguments in the paper.
-
-## Reproducing the five figures
-
-The manuscript already contains all five TikZ pictures. To regenerate their tabulations and source snippets, use an empty graph subfolder.
-
-```sh
 mkdir -p graph
 cd graph
 python3 ../spectrum.py --plots
 python3 ../figures.py
-```
+~~~
 
-The outputs are `figray.tex`, `figmach.tex`, `figtri.tex`, `figbin.tex` and `figturn.tex`. The color definitions are in the manuscript. Use the same signed energy convention when comparing bin positions. The three bin panels have separate vertical scales.
+The last two commands reproduce the [reference output](code137/example-output.txt) and generate all five figures as TikZ snippets. The [computation guide](code137/README.md) covers the remaining checks. The [independent tests](code137/independent/README.md) include a C11 calculation of the restricted finite-box sums in [Table 3](137.pdf#page=51). The TeX source contains the figures and bibliography. Run pdfLaTeX until the contents and references stabilize.
 
-In Figure 5 the two calculations use the same flow and sound speeds. The left panel evaluates the positive drive frequency from the Doppler shifted Bogoliubov formula. The right panel uses the signed Lieb I energy divided by Planck's constant. The filled points are calculated extrema. Open circles are the two intersections at 80 Hz in magnitude. No experimental data points were digitized. The last two lines of the example output give both extrema and the four crossing wave numbers.
+**MSC 2020** 82B23, 81V73.
 
-All data are generated from the parameters in the manuscript. No network access is needed after installing the Python packages.
-
-## Independent checks by Claude
-
-The `independent/` folder contains Claude's separate implementation and reference results. Its [instructions](independent/README.md) include direct coordinate integration for 2 and 3 particles and a finite-box comparison with Theorem E. The latter uses a restricted number of particle-hole pairs and preliminary energy screens. It requires a C compiler. The analytic proof of Theorem E includes all sectors.
