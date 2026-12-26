@@ -1,0 +1,18 @@
+Sections 1, 6 identities, worst relative error 5.5e-09
+smallest slacks (all must be positive; suff must exceed 1):
+{'speed': 0.00186, 'ratio': 0.0001232, 'mach': 0.452, 'G': 8.212e-05, 'rprime': 0.04204, 'suff': 1.781}
+w*, M*, J* monotone on the grid; w* at Q=60: 0.664686
+weak  Q=50  (M*-1)/sqrt(gamma)=0.5972532  next=0.146556 (0.145132)
+weak  Q=100  (M*-1)/sqrt(gamma)=0.5943985  next=0.145848 (0.145132)
+strong Q=0.001 next=9.14142 (9.14493)
+strong Q=0.0001 next=9.14458 (9.14493)
+Q0 = 0.5405616 gamma0 = 4.0849142
+small J: D*2pi^4J^2 = 1.01285
+small J: D*2pi^4J^2 = 1.06308
+large J: D = 0.23878 (0.23326)
+large J: D = 0.23465 (0.23326)
+Q=1 M=1.2 theta=0.3602  left 0.9975 (1)  right/left 2.3504 (2.3418)
+Q=1 M=1.9 theta=0.0585  left 1.0000 (1)  right/left 1.0131 (1.0130)
+Q=1 M=4 theta=-0.2013  left 1.0000 (1)  right/left 1.3218 (1.3219)
+Q=0.3 M=3 theta=0.1758  left 0.9997 (1)  right/left 1.1396 (1.1389)
+Q=5 M=1.6 theta=-0.2400  left 1.0000 (1)  right/left 1.3802 (1.3803)

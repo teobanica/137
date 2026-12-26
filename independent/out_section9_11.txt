@@ -1,0 +1,31 @@
+--- Lemma 11.2: E_ex = Lambda(e)+O(1/N), E_ex >= c0 D
+  Q=0.5 pairs=2  N*(E_ex-Lambda(e)) for N=50..400: [2.2745 2.2737 2.2733 2.2699]
+  Q=0.5 pairs=2  N*(E_ex-Lambda(e)) for N=50..400: [0.6207 0.6248 0.6274 0.6272]
+  Q=0.5 pairs=5  N*(E_ex-Lambda(e)) for N=50..400: [1.2123 1.0701 1.0777 1.0763]
+  Q=0.5 pairs=5  N*(E_ex-Lambda(e)) for N=50..400: [1.3291 1.3227 1.3211 1.3168]
+  smallest E_ex/D = 0.566, c0 = 0.481
+  cloud with 5 pairs, N=100: N*(E_ex-Lambda(e)) = 0.1306
+  cloud with 10 pairs, N=400: N*(E_ex-Lambda(e)) = 0.1308
+  Q=2 pairs=2  N*(E_ex-Lambda(e)) for N=50..400: [106.5768 107.1957 106.8331 106.9846]
+  Q=2 pairs=5  N*(E_ex-Lambda(e)) for N=50..400: [249.9134 251.0633 251.9945 251.3128]
+  Q=2 pairs=5  N*(E_ex-Lambda(e)) for N=50..400: [586.5046 585.6699 583.6089 582.4989]
+  Q=2 pairs=5  N*(E_ex-Lambda(e)) for N=50..400: [400.3262 398.091  398.1847 397.864 ]
+  smallest E_ex/D = 0.271, c0 = 0.051
+  cloud with 5 pairs, N=100: N*(E_ex-Lambda(e)) = 26.8065
+  cloud with 10 pairs, N=400: N*(E_ex-Lambda(e)) = 27.0465
+--- Lemma 11.4: Gram sums at large N
+  Lip ~    0  real g: |sum| = 0.2231 0.2226    complex g: 0.2083 0.2080
+  Lip ~    1  real g: |sum| = 0.2212 0.2207    complex g: 0.1823 0.1822
+  Lip ~   10  real g: |sum| = 0.1796 0.1794    complex g: 0.0392 0.0390
+  Lip ~  100  real g: |sum| = 0.0666 0.0677    complex g: 0.0534 0.0474
+  Lip ~  400  real g: |sum| = 0.0238 0.0200    complex g: 0.0649 0.0697
+  strip rho=0.2: sum with exp(S/rho) = 0.3198 0.3188
+  strip rho=0.05: sum with exp(S/rho) = 0.3566 0.3526
+  strip rho=0.02: sum with exp(S/rho) = 0.3650 0.3544
+--- Theorem 9.3 and Corollary 9.6
+  N=100: largest |log error|/E over 25 random pairs of large partitions = 0.162
+  N=200: largest |log error|/E over 25 random pairs of large partitions = 0.161
+  N=400: largest |log error|/E over 25 random pairs of large partitions = 0.168
+  N=60 level sums / binomial weights: [0.9036 0.5158 0.794  0.7603 0.39  ]
+  N=120 level sums / binomial weights: [0.9535 0.7137 0.8905 0.8815 0.6221]
+  N=240 level sums / binomial weights: [0.9776 0.8403 0.942  0.9424 0.7838]

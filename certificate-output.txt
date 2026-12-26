@@ -1,0 +1,14 @@
+edge 0.66 0.7075705689567162 0.7075705690239004
+edge 0.67 0.7041423112589944 0.7041423114602066
+upper r^2 and lower bound on -kernel derivative 0.12906613878372555 0.16074903771590088
+upper r^2 and lower bound on -kernel derivative 0.1203770885644101 0.15915494309188485
+upper r^2 and lower bound on -kernel derivative 0.09002886906189564 0.12118877284807414
+upper r^2 and lower bound on -kernel derivative 0.08578972995559545 0.09040754163799376
+interval, leaves, maximum depth, lower bound 0.01 0.1 12 5 1.0552077329445937
+interval, leaves, maximum depth, lower bound 0.1 0.3 32 7 1.0150717545330439
+interval, leaves, maximum depth, lower bound 0.3 0.6 36 8 1.0150343983504355
+interval, leaves, maximum depth, lower bound 0.6 1.0 24 8 1.0185501190664228
+interval, leaves, maximum depth, lower bound 1.0 1.5 14 9 1.0144322312360488
+interval, leaves, maximum depth, lower bound 1.5 2.0 9 7 1.0113334736321518
+interval, leaves, maximum depth, lower bound 2.0 4.0 7 6 1.0235647145726774
+All checks passed in 134 boxes.
